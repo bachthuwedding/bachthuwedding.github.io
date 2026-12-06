@@ -105,7 +105,6 @@ strong { font-weight: 650; }
   cursor: default;
 }
 .cover-button { margin-top: 20px; }
-.cover-button span { font-size: 1.12em; }
 .invitation-flow { display: none; }
 .is-page-02 .cover { display: none; }
 .is-page-02 .invitation-flow {
