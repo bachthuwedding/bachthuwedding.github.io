@@ -195,6 +195,8 @@
   const root =
     document.documentElement;
 
+  const useFlowLayout = root.hasAttribute("data-flow-layout");
+
 
   const siteShell =
     document.getElementById(
@@ -3368,6 +3370,18 @@
     }
 
 
+    if (useFlowLayout) {
+      const viewportTop = pageScroller.getBoundingClientRect().top;
+      const readingLine = viewportTop + pageScroller.clientHeight * .4;
+      let index = 0;
+
+      while (index + 1 < pages.length && pages[index + 1].getBoundingClientRect().top <= readingLine) {
+        index += 1;
+      }
+
+      return index;
+    }
+
     return Math.max(
       0,
       Math.min(
@@ -3942,6 +3956,10 @@
         "is-page-02"
       );
 
+
+    if (useFlowLayout) {
+      pageScroller?.focus({ preventScroll: true });
+    }
 
     activePageIndex =
       0;
