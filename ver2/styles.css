@@ -286,16 +286,16 @@ strong { font-weight: 650; }
 .event-art {
   position: absolute;
   z-index: -1;
-  width: clamp(94px, 31cqw, 142px);
+  width: clamp(75px, 21cqw, 92px);
   height: auto;
   top: 5px;
   left: -17px;
   transform: rotate(-9deg);
   filter: brightness(0) invert(94%) sepia(18%) saturate(560%) hue-rotate(318deg);
 }
-.event-art--rings { left: -28px; }
+.event-art--rings { left: -16px; }
 .event-art--champagne {
-  inset: 24px -30px auto auto;
+  inset: 31px -16px auto auto;
   transform: rotate(7deg);
 }
 .timeline h3 { color: inherit; font: 600 1.72rem/1.08 var(--hand); }
