@@ -3375,8 +3375,8 @@
 
 
     if (useFlowLayout) {
-      const viewportTop = pageScroller.getBoundingClientRect().top;
-      const readingLine = viewportTop + pageScroller.clientHeight * .4;
+      const viewport = pageScroller.getBoundingClientRect();
+      const readingLine = viewport.top + viewport.height * .4;
       let index = 0;
 
       while (index + 1 < pages.length && pages[index + 1].getBoundingClientRect().top <= readingLine) {
@@ -5032,6 +5032,10 @@
 
   function updateCount() {
 
+    if (useFlowLayout && !rsvpAttendanceNo?.checked) {
+      rsvpCount = Math.max(1, rsvpCount);
+    }
+
     if (
       rsvpGuestCount
     ) {
@@ -5091,8 +5095,7 @@
       () => {
 
         if (
-          rsvpAttendanceNo
-            ?.checked
+          !useFlowLayout && rsvpAttendanceNo?.checked
         ) {
 
           return;
@@ -5101,7 +5104,7 @@
 
         rsvpCount =
           Math.max(
-            1,
+            rsvpAttendanceNo?.checked ? 0 : 1,
             rsvpCount - 1
           );
 
@@ -5117,8 +5120,7 @@
       () => {
 
         if (
-          rsvpAttendanceNo
-            ?.checked
+          !useFlowLayout && rsvpAttendanceNo?.checked
         ) {
 
           return;
@@ -5361,14 +5363,7 @@
 
 
         const guestCount =
-          isNo
-            ?
-            0
-            :
-            Math.max(
-              1,
-              rsvpCount
-            );
+          isNo ? (useFlowLayout ? rsvpCount : 0) : Math.max(1, rsvpCount);
 
 
         if (!name) {
