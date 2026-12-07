@@ -10,6 +10,7 @@
   color-scheme: light;
   --design-width: 390px;
   --design-height: 680px;
+  --panel-inset: 45px;
   --design-scale: 1;
   --render-width: min(100vw, 390px);
   --render-height: min(100dvh, 680px);
@@ -123,7 +124,13 @@ strong { font-weight: 650; }
   opacity: .7;
   cursor: default;
 }
-.cover-button { margin-top: 15px; }
+.cover-button {
+  min-height: 36px;
+  margin-top: 15px;
+  padding: 5px 16px;
+  font-size: .81rem;
+  transform: translateX(25px);
+}
 .invitation-flow { display: none; }
 .is-page-02 .cover { display: none; }
 .is-page-02 .invitation-flow {
@@ -139,7 +146,7 @@ strong { font-weight: 650; }
 .invitation-flow::-webkit-scrollbar { display: none; width: 0; height: 0; }
 .invitation-flow:focus { outline: none; }
 .panel {
-  padding: 54px clamp(24px, 8cqw, 46px) 60px;
+  padding: var(--panel-inset) clamp(24px, 8cqw, 46px);
   text-align: center;
 }
 .eyebrow {
@@ -232,22 +239,22 @@ strong { font-weight: 650; }
 .families p { font-size: .75rem; line-height: 1.45; }
 .schedule {
   position: relative;
-  overflow: hidden;
   background: var(--burgundy-section);
   color: var(--light-ink);
 }
 .schedule::before, .schedule::after, .rsvp::before, .thanks::before {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: 18px;
+  z-index: 1;
+  inset: -2px 0 auto;
+  height: 20px;
   background: var(--paper);
-  mask: var(--paper-edge) 0 0 / 126px 18px repeat-x;
+  mask: var(--paper-edge) 0 0 / 126px 100% repeat-x;
   pointer-events: none;
 }
 .schedule::after {
-  inset: auto 0 0;
-  transform: rotate(180deg);
+  inset: auto 0 -2px;
+  transform: scaleY(-1);
 }
 .thanks::before { background: var(--rsvp-paper); }
 .schedule h2, .schedule .eyebrow { color: inherit; }
@@ -382,9 +389,9 @@ strong { font-weight: 650; }
   to { transform: translate(var(--x), var(--y)) scale(.6); opacity: 0; }
 }
 .rsvp { position: relative; background: var(--rsvp-paper); }
-.rsvp-intro { margin: 13px auto 24px; max-width: 28ch; }
+.rsvp-intro { margin: 11px auto 19px; max-width: 28ch; }
 .response-card {
-  padding: clamp(16px, 5cqw, 26px);
+  padding: clamp(13px, 4.2cqw, 22px);
   border: 1px solid var(--line);
   border-radius: 5px;
   background: #fff8ed;
@@ -396,20 +403,20 @@ strong { font-weight: 650; }
 .response-card :is(input[type="text"], textarea) {
   display: block;
   width: 100%;
-  margin: 5px 0 17px;
-  padding: 9px 10px;
+  margin: 4px 0 12px;
+  padding: 6px 9px;
   border: 1px solid #a77d75;
   border-radius: 5px;
   color: var(--ink);
   background: #fffdf7;
 }
-.response-card textarea { resize: vertical; }
-.response-card fieldset { min-width: 0; margin: 0 0 13px; padding: 0; border: 0; }
+.response-card textarea { line-height: 1.4; resize: vertical; }
+.response-card fieldset { min-width: 0; margin: 0 0 10px; padding: 0; border: 0; }
 .response-card legend { padding: 0; }
 .attendance { display: flex; flex-wrap: wrap; gap: 12px 21px; margin-top: 4px; }
-.attendance label { display: inline-flex; align-items: center; min-height: 40px; gap: 5px; }
+.attendance label { display: inline-flex; align-items: center; min-height: 34px; gap: 5px; }
 .attendance input { accent-color: var(--red); }
-.counter-group { margin-bottom: 15px; }
+.counter-group { margin-bottom: 10px; }
 .counter { display: flex; align-items: center; gap: 12px; margin-top: 5px; }
 .counter button {
   display: grid;
@@ -440,12 +447,10 @@ strong { font-weight: 650; }
   text-underline-offset: .2em;
   font-size: .86rem;
 }
-.submit { width: 100%; margin-top: 12px; }
+.submit { width: 100%; margin-top: 8px; }
 .thanks {
   position: relative;
-  overflow: hidden;
-  min-height: var(--design-height);
-  padding: 45px 24px 52px;
+  padding-inline: 24px;
   background: var(--burgundy-section);
   color: #fff;
 }
@@ -476,7 +481,7 @@ strong { font-weight: 650; }
   aspect-ratio: 1.56;
   object-fit: cover;
   object-position: 50% 66%;
-  transform: scale(1.13);
+  transform: scale(1.26);
   transform-origin: 50% 63%;
 }
 .closing-sparkle {
@@ -493,14 +498,12 @@ strong { font-weight: 650; }
 .closing-sparkle--left { top: 14%; left: 10%; transform: rotate(-9deg); }
 .closing-sparkle--right { top: 31%; right: 8%; transform: rotate(14deg); }
 .thanks-english {
-  max-width: 37ch;
   margin: 19px auto 0;
   font: italic 400 .9rem/1.43 var(--heading);
-  text-wrap: pretty;
 }
-.thanks .signoff, .thanks .signature { text-align: right; }
+.thanks-english span { display: block; }
 .thanks .signoff { margin-top: 17px; font: italic .86rem/1.2 var(--heading); }
-.thanks .signature { margin-top: 4px; font: 600 2.06rem/1.2 var(--hand); }
+.thanks .signature { margin-top: 4px; font: 600 1.66rem/1.2 var(--hand); }
 .music-toggle {
   position: absolute;
   left: 12px;
