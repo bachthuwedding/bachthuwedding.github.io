@@ -9,51 +9,46 @@
   <meta property="og:description" content="Trân trọng kính mời bạn tới lễ thành hôn ngày 04/01/2027.">
   <title>Bách &amp; Thư | Thiệp cưới</title>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css?v=20261207-2">
+  <link rel="stylesheet" href="./styles.css?v=20261207-3">
   <script src="../script.js?v=20261207-ver2" defer></script>
 </head>
 <body>
   <div id="siteShell" class="invitation">
     <header id="opening" class="cover">
-      <img class="cover-lanterns" src="./assets/lanterns.svg" width="520" height="184" alt="">
+      <img class="cover-frame" src="./assets/ribbon-frame.svg" alt="">
       <div class="cover-content">
-        <p class="cover-kicker">Save the date</p>
-        <h1>Bách <span aria-hidden="true">♡</span><span class="sr-only"> và </span> Thư</h1>
-        <div class="cover-guest">
-          <label for="coverGuest">Trân trọng kính mời</label>
-          <input id="coverGuest" type="text" maxlength="100" autocomplete="off">
-        </div>
-        <time class="cover-date" datetime="2027-01-04T10:30:00+07:00">
-          <span class="date-side">Thứ Hai</span>
-          <span class="date-center"><span>Tháng 1</span><strong>04</strong><span>2027</span></span>
-          <span class="date-side">10:30</span>
-        </time>
-        <p class="cover-venue">Sheraton Hanoi</p>
-      </div>
-      <div class="cover-illustrations" aria-hidden="true">
-        <img class="cover-table" src="./assets/reception.svg" width="225" height="152" alt="">
+        <p class="cover-kicker" lang="en">Save the date</p>
+        <h1>Bách &amp; Thư</h1>
         <img class="cover-art" src="./assets/first-dance.webp" width="539" height="671" alt="">
+        <time class="cover-date" datetime="2027-01-04">04/01/2027</time>
+        <button id="openingCardButton" class="button cover-button" type="button">Mở thiệp</button>
       </div>
-      <button id="openingCardButton" class="button cover-button" type="button">Mở thiệp</button>
     </header>
 
     <main id="page02" class="invitation-flow" aria-hidden="true" tabindex="-1" aria-label="Nội dung thiệp cưới">
-      <section id="page02Layout" class="panel announcement" aria-labelledby="announcementTitle">
-
-        <p class="eyebrow p02-invite">Trân trọng kính mời</p>
-        <p id="personalizedGuestName" class="guest-name" hidden></p>
-        <p class="invitation-line">Tới lễ thành hôn của chúng mình</p>
-        <h2 class="couple-names" id="announcementTitle">Đồng Thanh Bách <span>&amp;</span> Nguyễn Anh Thư</h2>
-        <div class="date-card">
-          <span class="eyebrow">Thứ Hai · Tháng 1 · 2027</span>
-          <time datetime="2027-01-04T10:30:00+07:00"><span class="date-day">04</span><span>Vào lúc <strong>10:30</strong></span></time>
-          <p>Tức ngày 27 tháng 11 năm Bính Ngọ</p>
+      <section id="page02Layout" class="announcement" aria-labelledby="announcementTitle">
+        <img class="announcement-lanterns" src="./assets/lanterns.svg" width="520" height="184" alt="">
+        <div class="announcement-content">
+          <h2 id="announcementTitle">Lễ thành hôn</h2>
+          <p class="couple-names">Đồng Thanh Bách <span aria-hidden="true">♡</span><span class="sr-only"> và </span> Nguyễn Anh Thư</p>
+          <div class="invitation-guest">
+            <p class="eyebrow p02-invite">Trân trọng kính mời</p>
+            <p id="personalizedGuestName" class="guest-name" hidden></p>
+            <input id="invitationGuest" aria-label="Tên khách mời" type="text" maxlength="100" autocomplete="off">
+          </div>
+          <p class="invitation-line">Tới lễ thành hôn của chúng mình</p>
+          <time class="announcement-date" datetime="2027-01-04T10:30:00+07:00">
+            <span class="date-side">Thứ Hai</span>
+            <span class="date-center"><span>Tháng 1</span><strong>04</strong><span>2027</span></span>
+            <span class="date-side">10:30</span>
+          </time>
+          <p class="lunar-date">Tức ngày 27 tháng 11 năm Bính Ngọ</p>
+          <div class="venue">
+            <h3>Khách sạn Sheraton Hanoi</h3>
+            <p>K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ, Hà Nội</p>
+          </div>
         </div>
-        <div class="venue">
-          <p class="eyebrow">Địa điểm</p>
-          <h3>Khách sạn Sheraton Hanoi</h3>
-          <p>K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ, Hà Nội</p>
-        </div>
+        <img class="announcement-table" src="./assets/reception.svg" width="225" height="152" alt="">
         <div class="families">
           <div><h3>Nhà trai</h3><p>Ông Đồng Thanh Tùng<br>Bà Nguyễn Thị Thu Hương</p></div>
           <div><h3>Nhà gái</h3><p>Ông Nguyễn Anh Thơ<br>Bà Nguyễn Thị Thu Hương</p></div>
