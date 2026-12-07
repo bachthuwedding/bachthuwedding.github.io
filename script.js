@@ -4906,7 +4906,7 @@
 
             luckyHint.textContent =
               useFlowLayout
-                ? "Quay thử · Bạn có thể quay lại"
+                ? LUCKY_HINT_REVEALED
                 : "Chế độ test — nhấn để roll lại";
           }
 
