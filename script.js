@@ -200,6 +200,7 @@
     document.documentElement;
 
   const useFlowLayout = root.hasAttribute("data-flow-layout");
+  const flowLuckyHintRevealed = "Giữ lại số nhé!";
 
 
   const siteShell =
@@ -2518,7 +2519,7 @@
     ) {
 
       luckyHint.textContent =
-        "Nhấn để nhận số may mắn";
+        useFlowLayout ? "Nhấn lấy số" : "Nhấn để nhận số may mắn";
     }
   }
 
@@ -4362,7 +4363,7 @@
     ) {
 
       luckyHint.textContent =
-        LUCKY_HINT_REVEALED;
+        useFlowLayout ? flowLuckyHintRevealed : LUCKY_HINT_REVEALED;
     }
 
 
@@ -4906,7 +4907,7 @@
 
             luckyHint.textContent =
               useFlowLayout
-                ? LUCKY_HINT_REVEALED
+                ? flowLuckyHintRevealed
                 : "Chế độ test — nhấn để roll lại";
           }
 
