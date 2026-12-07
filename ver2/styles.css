@@ -12,7 +12,7 @@
   --rsvp-paper: #f2e2d5;
   --light-ink: #fff5e9;
   --burgundy-section: #72242e;
-  --paper-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 126 12'%3E%3Cpath d='M0 0h126v6c-8 0-13 4-23 4S89 4 78 4 65 9 54 9 39 3 28 3 12 6 0 6z'/%3E%3C/svg%3E");
+  --paper-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 126 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0h126v6c-8 0-13 4-23 4S89 4 78 4 65 9 54 9 39 3 28 3 12 6 0 6z'/%3E%3C/svg%3E");
   --ink: #452924;
   --red: #9d2932;
   --wine: #81222c;
@@ -46,14 +46,6 @@ strong { font-weight: 650; }
   margin-inline: auto;
   background: var(--paper);
   box-shadow: 0 0 65px #56222924;
-}
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
 .cover {
   position: relative;
@@ -148,13 +140,15 @@ strong { font-weight: 650; }
   margin: -4px auto 0;
   padding-inline: clamp(18px, 6vw, 39px);
 }
-.announcement h2 { font-size: clamp(2.8rem, 10vw, 4rem); }
 .couple-names {
-  margin: 9px auto 0;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  margin: 11px auto 0;
   color: var(--wine);
-  font: 600 clamp(1.58rem, 5.2vw, 2.25rem)/1.18 var(--hand);
+  font: 600 clamp(2.1rem, 8.5vw, 3.15rem)/1.13 var(--hand);
 }
-.couple-names span[aria-hidden] { color: #a55460; font-size: .75em; }
+.couple-ampersand { font-size: .62em; }
 .invitation-guest { display: grid; justify-items: center; gap: 3px; margin: 18px 0 6px; }
 .invitation-guest input {
   width: min(100%, 246px);
@@ -199,23 +193,18 @@ strong { font-weight: 650; }
 }
 .date-center { display: grid; justify-items: center; }
 .date-center strong { font: 500 clamp(2.25rem, 9vw, 3.1rem)/1 var(--heading); }
+.date-month-number, .date-year { font-size: 1.3rem; font-weight: 500; }
+.date-clock { font-size: clamp(1.23rem, 5.6vw, 1.65rem); letter-spacing: .03em; }
 .lunar-date { margin-top: 9px; font-size: .8rem; }
 .venue { margin-top: 15px; }
 .venue h3 { margin: 7px 0; color: var(--red); font-size: 1.45rem; }
 .venue p { font-size: .88rem; }
-.announcement-table {
-  display: block;
-  width: min(67%, 305px);
-  height: auto;
-  margin: 7px auto 0 5%;
-  opacity: .86;
-}
 .families {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   max-width: 415px;
-  margin: 10px auto 0;
+  margin: 24px auto 0;
   padding-inline: 20px;
 }
 .families > div + div { border-inline-start: 1px solid var(--line); padding-inline-start: 12px; }
@@ -227,13 +216,13 @@ strong { font-weight: 650; }
   background: var(--burgundy-section);
   color: var(--light-ink);
 }
-.schedule::before, .schedule::after, .thanks::before {
+.schedule::before, .schedule::after, .rsvp::before, .thanks::before {
   content: "";
   position: absolute;
   inset: -1px 0 auto;
-  height: 13px;
+  height: 18px;
   background: var(--paper);
-  mask: var(--paper-edge) 0 0 / 126px 13px repeat-x;
+  mask: var(--paper-edge) 0 0 / 126px 18px repeat-x;
   pointer-events: none;
 }
 .schedule::after {
@@ -270,17 +259,18 @@ strong { font-weight: 650; }
 .event-art {
   position: absolute;
   z-index: -1;
-  width: clamp(60px, 19vw, 110px);
+  width: clamp(74px, 23vw, 128px);
   height: auto;
   top: 5px;
   left: -17px;
   transform: rotate(-9deg);
-  opacity: .74;
+  opacity: .94;
   filter: brightness(0) invert(89%) sepia(14%) saturate(348%) hue-rotate(315deg);
 }
-.timeline li:nth-child(2) .event-art {
-  inset: 37px -19px auto auto;
-  transform: rotate(11deg);
+.event-art--rings { left: -17px; }
+.event-art--champagne {
+  inset: 31px -25px auto auto;
+  transform: rotate(7deg);
 }
 .timeline h3 { color: inherit; font: 600 1.72rem/1.08 var(--hand); }
 .timeline p { font-size: .91rem; line-height: 1.45; }
@@ -346,7 +336,7 @@ strong { font-weight: 650; }
   from { transform: scale(.25); opacity: .85; }
   to { transform: translate(var(--x), var(--y)) scale(.6); opacity: 0; }
 }
-.rsvp { background: var(--rsvp-paper); }
+.rsvp { position: relative; background: var(--rsvp-paper); }
 .rsvp-intro { margin: 13px auto 24px; max-width: 28ch; }
 .response-card {
   padding: clamp(16px, 5vw, 26px);
@@ -472,7 +462,8 @@ strong { font-weight: 650; }
 @media (max-width: 360px) {
   .panel { padding-inline: 18px; }
   .timeline li { padding-inline: 40px; }
-  .event-art { opacity: .52; }
+  .event-art--rings { left: -21px; }
+  .event-art--champagne { right: -24px; }
   .thanks { padding-inline: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
