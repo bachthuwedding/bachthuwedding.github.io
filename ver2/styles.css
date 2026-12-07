@@ -168,7 +168,7 @@ strong { font-weight: 650; }
   gap: 2px;
   margin: 21px auto 0;
   color: var(--wine);
-  font: 600 clamp(2.05rem, 8.4cqw, 2.5rem)/1.18 var(--hand);
+  font: 600 clamp(2.4rem, 9.85cqw, 2.85rem)/1.18 var(--hand);
 }
 .couple-ampersand { font-size: .62em; }
 .invitation-guest { display: grid; justify-items: center; gap: 7px; margin: 18px 0 19px; }
@@ -217,7 +217,7 @@ strong { font-weight: 650; }
 .date-center strong { font: 500 clamp(1.88rem, 7.6cqw, 2.75rem)/1 var(--heading); }
 .date-month-number { font-weight: 500; }
 .venue { margin-top: 15px; }
-.venue h3 { margin: 7px 0; color: var(--red); font-size: 1.25rem; }
+.venue h3 { margin: 7px 0; color: var(--red); font-size: 1.04rem; }
 .venue h3 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; }
 .venue p { font-size: .8rem; }
 .families {
@@ -343,7 +343,7 @@ strong { font-weight: 650; }
 }
 .lucky-copy {
   position: absolute;
-  inset: var(--heart-letter-top, 22%) 17% auto;
+  inset: var(--heart-letter-top, 22%) 20% auto 14%;
   text-align: center;
   color: var(--wine);
 }
@@ -362,9 +362,9 @@ strong { font-weight: 650; }
 #luckyTrigger:focus-visible { outline-offset: 3px; border-radius: 18px; }
 #luckyHint {
   max-width: 151px;
-  margin: 4px auto 0;
+  margin: 3px auto 0;
   color: var(--wine);
-  font: 600 1.18rem/1.25 var(--hand);
+  font: 600 1.03rem/1.04 var(--hand);
   text-wrap: pretty;
 }
 .fireworks { position: absolute; inset: 50% auto auto 50%; pointer-events: none; }
@@ -453,7 +453,7 @@ strong { font-weight: 650; }
   position: relative;
   z-index: 1;
   max-width: 330px;
-  margin: 0 auto -3px;
+  margin: 0 auto;
   color: inherit;
   font: 700 clamp(3.15rem, 14.5cqw, 3.85rem)/.94 var(--hand);
   letter-spacing: -.045em;
@@ -465,7 +465,7 @@ strong { font-weight: 650; }
   position: relative;
   overflow: hidden;
   max-width: 344px;
-  margin: 3px auto 0;
+  margin: 16px auto 0;
   border: 2px solid #fff;
   border-radius: 9px;
 }
@@ -493,23 +493,24 @@ strong { font-weight: 650; }
 .closing-sparkle--left { top: 14%; left: 10%; transform: rotate(-9deg); }
 .closing-sparkle--right { top: 31%; right: 8%; transform: rotate(14deg); }
 .thanks-english {
-  max-width: 31ch;
-  margin: 20px auto 0;
-  font: italic 1.06rem/1.5 var(--heading);
+  max-width: 37ch;
+  margin: 19px auto 0;
+  font: italic 400 .9rem/1.43 var(--heading);
   text-wrap: pretty;
 }
-.thanks-story { margin-top: 12px; font: .95rem/1.35 var(--heading); }
-.thanks .signoff { margin-top: 18px; font: italic 1rem/1.2 var(--heading); }
-.thanks .signature { margin-top: 5px; font: 700 2.65rem/1.2 var(--hand); }
-.thanks .signature strong { font-weight: 700; }
+.thanks .signoff, .thanks .signature { text-align: right; }
+.thanks .signoff { margin-top: 17px; font: italic .86rem/1.2 var(--heading); }
+.thanks .signature { margin-top: 4px; font: 600 2.06rem/1.2 var(--hand); }
 .music-toggle {
   position: absolute;
-  right: 12px;
+  left: 12px;
   bottom: 12px;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: .82rem;
   border: 1px solid var(--line);
   border-radius: 50%;
   color: var(--red);
@@ -520,7 +521,7 @@ strong { font-weight: 650; }
 .music-toggle.is-muted::after {
   content: "";
   position: absolute;
-  width: 19px;
+  width: 15px;
   height: 1px;
   background: currentColor;
   transform: rotate(-42deg);
