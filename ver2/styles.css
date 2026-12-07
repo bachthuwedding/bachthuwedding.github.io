@@ -131,7 +131,7 @@ strong { font-weight: 650; }
   margin-top: 15px;
   padding: 5px 16px;
   font-size: .81rem;
-  transform: translateX(25px);
+  transform: translateX(17px);
 }
 .invitation-flow { display: none; }
 .is-page-02 .cover { display: none; }
