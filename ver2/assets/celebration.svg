@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="glasses" viewBox="0 0 120 100">
+    <g fill="none" stroke="#9d2932" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path d="m29 16 24 10-7 23c-5 16-25 9-24-4zM25 37q10 9 23 4M33 58l-9 22m-8-3 18 8m56-69L66 26l7 23c5 16 25 9 24-4zM94 37q-10 9-23 4M86 58l9 22m8-3-18 8m-30-68 4 5m7-6-2 6m-5-13 1 5"/>
+      <path d="M10 29v11m-5-6h10m95 7v12m-6-6h12M53 76v10m-5-5h10m13-4 4 5"/>
+      <path d="M43 74c8-5 7-15 13-16 5-1 8 4 5 8-4 4-11 1-10-3 2-5 9-3 13 3 4 7 9 8 13 8"/>
+    </g>
+  </symbol>
+  <symbol id="disco" viewBox="0 0 120 100">
+    <g fill="none" stroke="#9d2932" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M59 5v20m-4 0q4-2 8 0v3h-8z"/>
+      <ellipse cx="59" cy="56" rx="29" ry="28"/><ellipse cx="59" cy="56" rx="17" ry="28"/>
+      <path d="M59 28v56M36 40q23 10 46 0M31 52q28 9 56 0M32 64q27 9 54 0M38 75q21 7 42 0M18 29l3 6 6 3-6 3-3 6-3-6-6-3 6-3zM103 49l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM91 21v10m-5-5h10M24 75v9m-4-4h9"/>
+    </g>
+  </symbol>
+</svg>

@@ -78,6 +78,10 @@
 
 
   function isLuckyTestGuest() {
+    if (useFlowLayout && !currentGuestSlug) {
+      return true;
+    }
+
 
     return (
       String(
@@ -4515,7 +4519,7 @@
 
 
     if (
-      !currentGuestSlug
+      !currentGuestSlug && !isLuckyTestGuest()
     ) {
 
       alert(
@@ -4901,7 +4905,9 @@
           ) {
 
             luckyHint.textContent =
-              "Chế độ test — nhấn để roll lại";
+              useFlowLayout
+                ? "Quay thử · Bạn có thể quay lại"
+                : "Chế độ test — nhấn để roll lại";
           }
 
 
