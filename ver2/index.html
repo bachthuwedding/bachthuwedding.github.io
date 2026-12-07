@@ -9,25 +9,11 @@
   <meta property="og:description" content="Trân trọng kính mời bạn tới lễ thành hôn ngày 04/01/2027.">
   <title>Bách &amp; Thư | Thiệp cưới</title>
   <link rel="icon" href="../assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="./styles.css?v=20261207-6">
+  <link rel="stylesheet" href="./styles.css?v=20261207-7">
   <script src="../script.js?v=20261207-ver2-responsive" defer></script>
-  <script src="./motion.js" defer></script>
+  <script src="./motion.js?v=20261207-7" defer></script>
 </head>
 <body>
-  <svg class="art-filters" width="0" height="0" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="garland-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feColorMatrix type="matrix" values=".55 0 0 0 0  -.38 .83 0 0 .015  -.08 0 .58 0 .015  0 0 0 1 0"/>
-      </filter>
-      <filter id="heart-ink" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%">
-        <feComponentTransfer>
-          <feFuncR type="linear" slope=".55" intercept=".45"/>
-          <feFuncG type="linear" slope=".85" intercept=".15"/>
-          <feFuncB type="linear" slope=".81" intercept=".19"/>
-        </feComponentTransfer>
-      </filter>
-    </defs>
-  </svg>
   <div id="siteShell" class="invitation">
     <div class="invitation-viewport">
       <header id="opening" class="cover">
@@ -45,26 +31,42 @@
         <section id="page02Layout" class="announcement" aria-labelledby="announcementTitle">
           <img class="announcement-lanterns" data-motion="down" src="./assets/disco-botanical.webp" width="1040" height="347" alt="">
           <div class="announcement-content">
-            <div class="invitation-guest" data-motion="down">
-              <p class="eyebrow p02-invite">Trân trọng kính mời</p>
-              <p id="personalizedGuestName" class="guest-name" hidden></p>
-              <input id="invitationGuest" aria-label="Tên khách mời" type="text" maxlength="100" autocomplete="off">
+            <div class="invitation-guest">
+              <p class="eyebrow p02-invite" data-motion="down">Trân trọng kính mời</p>
+              <p id="personalizedGuestName" class="guest-name" data-motion="down" hidden></p>
+              <input id="invitationGuest" data-motion="down" aria-label="Tên khách mời" type="text" maxlength="100" autocomplete="off">
             </div>
             <p class="invitation-line" data-motion="down">Tới lễ thành hôn của</p>
-            <h2 class="couple-names" data-motion="down" id="announcementTitle"><span>Đồng Thanh Bách</span><span class="couple-ampersand">&amp;</span><span>Nguyễn Anh Thư</span></h2>
-            <time class="announcement-date" data-motion="down" datetime="2027-01-04T10:30:00+07:00">
-              <span class="date-side">Thứ Hai</span>
-              <span class="date-center"><span>Tháng <b class="date-month-number">1</b></span><strong>04</strong><span class="date-year">2027</span></span>
-              <span class="date-side date-clock">10:30</span>
+            <h2 class="couple-names" id="announcementTitle">
+              <span data-motion="down">Đồng Thanh Bách</span>
+              <span class="couple-ampersand" data-motion="down">&amp;</span>
+              <span data-motion="down">Nguyễn Anh Thư</span>
+            </h2>
+            <time class="announcement-date" datetime="2027-01-04T10:30:00+07:00">
+              <span class="date-side" data-motion="down">Thứ Hai</span>
+              <span class="date-center">
+                <span data-motion="down">Tháng <b class="date-month-number">1</b></span>
+                <strong data-motion="down">04</strong>
+                <span class="date-year" data-motion="down">2027</span>
+              </span>
+              <span class="date-side date-clock" data-motion="down">10:30</span>
             </time>
-            <div class="venue" data-motion="down">
-              <h3><a href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hanoi+Hotel%2C+11+Xu%C3%A2n+Di%E1%BB%87u%2C+T%C3%A2y+H%E1%BB%93%2C+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener noreferrer">Khách sạn Sheraton Hà Nội</a></h3>
-              <p>K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ, Hà Nội</p>
+            <div class="venue">
+              <h3 data-motion="down"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sheraton+Hanoi+Hotel%2C+11+Xu%C3%A2n+Di%E1%BB%87u%2C+T%C3%A2y+H%E1%BB%93%2C+H%C3%A0+N%E1%BB%99i" target="_blank" rel="noopener noreferrer">Khách sạn Sheraton Hà Nội</a></h3>
+              <p data-motion="down" data-motion-lines>K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ, Hà Nội</p>
             </div>
           </div>
           <div class="families">
-            <div data-motion="left"><h3>Nhà trai</h3><p>Ông Đồng Thanh Tùng<br>Bà Nguyễn Thị Thu Hương</p></div>
-            <div data-motion="right"><h3>Nhà gái</h3><p>Ông Nguyễn Anh Thơ<br>Bà Nguyễn Thị Thu Hương</p></div>
+            <div>
+              <h3 data-motion="left">Nhà trai</h3>
+              <p data-motion="left">Ông Đồng Thanh Tùng</p>
+              <p data-motion="left">Bà Nguyễn Thị Thu Hương</p>
+            </div>
+            <div>
+              <h3 data-motion="right">Nhà gái</h3>
+              <p data-motion="right">Ông Nguyễn Anh Thơ</p>
+              <p data-motion="right">Bà Nguyễn Thị Thu Hương</p>
+            </div>
           </div>
         </section>
 
@@ -72,26 +74,29 @@
 
           <h2 id="scheduleTitle" data-motion="down">Lịch trình</h2>
           <ol class="timeline">
-            <li data-motion="left">
-              <img class="event-art event-art--rings" src="./assets/timeline-rings.webp" width="430" height="393" alt="">
-              <h3>Tiệc cưới</h3>
-              <p class="event-time"><time datetime="2027-01-04T11:00:00+07:00">11:00</time> – <time datetime="2027-01-04T14:00:00+07:00">14:00</time></p>
-              <p><strong>Sheraton Hanoi Hotel</strong><br>K5 Nghi Tàm, 11 Xuân Diệu<br>Tây Hồ, Hà Nội</p>
+            <li>
+              <img class="event-art event-art--rings" data-motion="left" src="./assets/timeline-wedding-drawing.webp" width="440" height="411" alt="">
+              <h3 data-motion="left">Tiệc cưới</h3>
+              <p class="event-time" data-motion="left"><time datetime="2027-01-04T11:00:00+07:00">11:00</time> – <time datetime="2027-01-04T14:00:00+07:00">14:00</time></p>
+              <p data-motion="left"><strong>Sheraton Hanoi Hotel</strong></p>
+              <p data-motion="left">K5 Nghi Tàm, 11 Xuân Diệu</p>
+              <p data-motion="left">Tây Hồ, Hà Nội</p>
             </li>
-            <li data-motion="right">
-              <img class="event-art event-art--champagne" src="./assets/timeline-champagne.webp" width="395" height="430" alt="">
-              <h3>After party</h3>
-              <p class="event-time"><time datetime="2027-01-04T18:30:00+07:00">18:30</time> – <time datetime="2027-01-04T22:00:00+07:00">22:00</time></p>
-              <p><strong>Sheraton Hanoi Hotel</strong><br>(dự kiến)</p>
+            <li>
+              <img class="event-art event-art--champagne" data-motion="right" src="./assets/timeline-party-drawing.webp" width="412" height="440" alt="">
+              <h3 data-motion="right">After party</h3>
+              <p class="event-time" data-motion="right"><time datetime="2027-01-04T18:30:00+07:00">18:30</time> – <time datetime="2027-01-04T22:00:00+07:00">22:00</time></p>
+              <p data-motion="right"><strong>Sheraton Hanoi Hotel</strong></p>
+              <p data-motion="right">(dự kiến)</p>
             </li>
           </ol>
-          <div class="dress-code" data-motion="down">
-            <h3>Dress code</h3>
+          <div class="dress-code">
+            <h3 data-motion="down">Dress code</h3>
             <ul class="swatches">
-              <li><span style="--swatch:#815143"></span>Nâu</li>
-              <li><span style="--swatch:#d7a0a9"></span>Hồng</li>
-              <li><span style="--swatch:#e3caab"></span>Be</li>
-              <li><span style="--swatch:#7e947c"></span>Xanh</li>
+              <li data-motion="down"><span style="--swatch:#815143"></span>Nâu</li>
+              <li data-motion="down"><span style="--swatch:#d7a0a9"></span>Hồng</li>
+              <li data-motion="down"><span style="--swatch:#e3caab"></span>Be</li>
+              <li data-motion="down"><span style="--swatch:#7e947c"></span>Xanh</li>
             </ul>
           </div>
         </section>
@@ -100,13 +105,15 @@
           <div id="page06EntryFireworks" class="fireworks" aria-hidden="true"></div>
 
           <h2 id="luckyTitle" data-motion="down">Số may mắn</h2>
-          <div id="luckyCard" class="lucky-ticket" data-motion="down">
+          <div id="luckyCard" class="lucky-ticket">
             <div class="lucky-illustration">
-              <img src="./assets/lucky-heart.webp" width="254" height="346" alt="">
-              <output id="luckyNumber" class="lucky-number" aria-live="off">88</output>
+              <img src="./assets/lucky-heart-cutout.webp" width="403" height="560" data-motion="down" alt="">
+              <div class="lucky-copy">
+                <output id="luckyNumber" class="lucky-number" data-motion="down" aria-live="off">88</output>
+                <p id="luckyHint" data-motion="down" role="status">Nhấn để nhận số may mắn</p>
+              </div>
               <button id="luckyTrigger" type="button" aria-label="Nhấn để nhận số may mắn" aria-describedby="luckyHint" disabled></button>
             </div>
-            <p id="luckyHint" role="status">Nhấn để nhận số may mắn</p>
             <div id="luckyFireworks" class="fireworks" aria-hidden="true"></div>
           </div>
         </section>
@@ -114,29 +121,29 @@
         <section id="page07" class="panel rsvp" aria-labelledby="rsvpTitle">
 
           <h2 id="rsvpTitle" data-motion="down">Xác nhận tham dự</h2>
-          <p class="rsvp-intro" data-motion="down">Sự hiện diện của bạn là niềm vui lớn dành cho chúng mình!</p>
-          <form id="rsvpForm" class="response-card" data-motion="down">
-            <label for="rsvpGuestName">Tên khách mời</label>
-            <input id="rsvpGuestName" name="guestName" type="text" autocomplete="name" placeholder="Nhập tên của bạn...">
+          <p class="rsvp-intro" data-motion="down" data-motion-lines>Sự hiện diện của bạn là niềm vui lớn dành cho chúng mình!</p>
+          <form id="rsvpForm" class="response-card">
+            <label for="rsvpGuestName" data-motion="down">Tên khách mời</label>
+            <input id="rsvpGuestName" data-motion="down" name="guestName" type="text" autocomplete="name" placeholder="Nhập tên của bạn...">
             <fieldset>
-              <legend>Bạn sẽ tới chung vui cùng chúng mình chứ?</legend>
+              <legend data-motion="down">Bạn sẽ tới chung vui cùng chúng mình chứ?</legend>
               <div class="attendance">
-                <label><input id="rsvpAttendanceYes" type="radio" name="attendance" value="yes" checked> Có</label>
-                <label><input id="rsvpAttendanceNo" type="radio" name="attendance" value="no"> <span id="rsvpAttendanceNoText">Không</span></label>
+                <label data-motion="down"><input id="rsvpAttendanceYes" type="radio" name="attendance" value="yes" checked> Có</label>
+                <label data-motion="down"><input id="rsvpAttendanceNo" type="radio" name="attendance" value="no"> <span id="rsvpAttendanceNoText">Không</span></label>
               </div>
             </fieldset>
             <div class="counter-group">
-              <span id="guestCountLabel">Số lượng người tham dự</span>
-              <div class="counter" role="group" aria-labelledby="guestCountLabel">
+              <span id="guestCountLabel" data-motion="down">Số lượng người tham dự</span>
+              <div class="counter" data-motion="down" role="group" aria-labelledby="guestCountLabel">
                 <button id="rsvpMinus" type="button" aria-label="Giảm số người tham dự"><span aria-hidden="true">−</span></button>
                 <output id="rsvpGuestCount">1</output>
                 <button id="rsvpPlus" type="button" aria-label="Tăng số người tham dự"><span aria-hidden="true">+</span></button>
               </div>
             </div>
-            <label for="rsvpMessage">Lời nhắn tới cô dâu chú rể</label>
-            <textarea id="rsvpMessage" name="message" rows="3" placeholder="Gửi lời chúc tốt đẹp đến chúng mình..."></textarea>
-            <a id="rsvpVideoLink" class="video-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Mở thư mục Google Drive để tải video lời chúc">Gửi video lời chúc tới cô dâu chú rể</a>
-            <button id="rsvpSubmit" class="button submit" type="submit"><span>Gửi xác nhận</span></button>
+            <label for="rsvpMessage" data-motion="down">Lời nhắn tới cô dâu chú rể</label>
+            <textarea id="rsvpMessage" data-motion="down" name="message" rows="3" placeholder="Gửi lời chúc tốt đẹp đến chúng mình..."></textarea>
+            <a id="rsvpVideoLink" data-motion="down" class="video-link" href="#" target="_blank" rel="noopener noreferrer" aria-label="Mở thư mục Google Drive để tải video lời chúc">Gửi video lời chúc tới cô dâu chú rể</a>
+            <button id="rsvpSubmit" data-motion="down" class="button submit" type="submit"><span>Gửi xác nhận</span></button>
           </form>
         </section>
 
@@ -145,23 +152,23 @@
           <h2 id="thanksTitle" data-motion="down">Lời cảm ơn</h2>
           <p class="eyebrow thanks-subtitle" data-motion="down" lang="en">Thank you for being part of our story</p>
           <ul class="thanks-notes" role="list">
-            <li data-motion="down">
-              <svg viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><use href="./assets/thanks-outlines-thin.svg#note-1"/></svg>
+            <li>
+              <svg data-motion="down" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><use href="./assets/thanks-outlines-thin.svg#note-1"/></svg>
 
-              <p>Từ một cuộc gặp gỡ rất tình cờ, chúng mình đã đi qua những khác biệt, những vui buồn và cả những lúc tưởng như chẳng thể thiếu nhau. Nhưng sau tất cả, chúng mình vẫn chọn ở lại, học cách lắng nghe, thấu hiểu và yêu thương nhau theo một cách trưởng thành hơn.</p>
+              <p data-motion="down" data-motion-lines>Từ một cuộc gặp gỡ rất tình cờ, chúng mình đã đi qua những khác biệt, những vui buồn và cả những lúc tưởng như chẳng thể thiếu nhau. Nhưng sau tất cả, chúng mình vẫn chọn ở lại, học cách lắng nghe, thấu hiểu và yêu thương nhau theo một cách trưởng thành hơn.</p>
             </li>
-            <li data-motion="down">
-              <svg viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><use href="./assets/thanks-outlines-thin.svg#note-2"/></svg>
+            <li>
+              <svg data-motion="down" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><use href="./assets/thanks-outlines-thin.svg#note-2"/></svg>
 
-              <p>Ngày hôm nay, khi cùng nhau bước vào một chặng đường mới, chúng mình càng biết ơn gia đình và bạn bè đã luôn yêu thương, đồng hành và dành cho chúng mình thật nhiều điều tốt đẹp.</p>
+              <p data-motion="down" data-motion-lines>Ngày hôm nay, khi cùng nhau bước vào một chặng đường mới, chúng mình càng biết ơn gia đình và bạn bè đã luôn yêu thương, đồng hành và dành cho chúng mình thật nhiều điều tốt đẹp.</p>
             </li>
-            <li data-motion="down">
-              <svg viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><use href="./assets/thanks-outlines-thin.svg#note-3"/></svg>
+            <li>
+              <svg data-motion="down" viewBox="0 0 400 230" preserveAspectRatio="none" aria-hidden="true"><use href="./assets/thanks-outlines-thin.svg#note-3"/></svg>
 
-              <p>Sự hiện diện của mọi người trong ngày đặc biệt này là món quà quý giá nhất. Cảm ơn vì đã đến, đã chứng kiến và đã trở thành một phần trong câu chuyện của chúng mình.</p>
+              <p data-motion="down" data-motion-lines>Sự hiện diện của mọi người trong ngày đặc biệt này là món quà quý giá nhất. Cảm ơn vì đã đến, đã chứng kiến và đã trở thành một phần trong câu chuyện của chúng mình.</p>
             </li>
           </ul>
-          <p class="thanks-english" data-motion="down" lang="en">From two very different people, somehow, we found our way to each other. And today, we choose each other again, and again.</p>
+          <p class="thanks-english" data-motion="down" data-motion-lines lang="en">From two very different people, somehow, we found our way to each other. And today, we choose each other again, and again.</p>
           <p class="signoff" data-motion="down" lang="en">With love,</p>
           <p class="signature" data-motion="down">Thư &amp; Bách</p>
         </section>
