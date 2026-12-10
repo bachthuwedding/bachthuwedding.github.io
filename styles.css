@@ -525,11 +525,11 @@ img {
     opacity: 0;
   }
 
-  .invitation-page.is-active > .invitation-frame {
+  .invitation-page.has-revealed-frame > .invitation-frame {
     animation: invitation-frame-enter 540ms ease-out both;
   }
 
-  .invitation-page.is-active > .invitation-frame-ornament.is-in-view {
+  .invitation-page > .invitation-frame-ornament.is-revealed {
     animation: invitation-frame-enter 540ms ease-out 100ms both;
   }
 

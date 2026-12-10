@@ -3213,8 +3213,14 @@
           safeIndex;
 
 
-        if (active && page.querySelector(".invitation-frame")) {
+        if (
+          active &&
+          !page.classList.contains("has-revealed-frame") &&
+          page.querySelector(".invitation-frame")
+        ) {
           page.dataset.frameEntry = direction;
+          page.classList.add("has-revealed-frame");
+          page.querySelector(".invitation-frame-ornament.is-in-view")?.classList.add("is-revealed");
         }
 
         page.classList.toggle(
@@ -3431,7 +3437,11 @@
     if ("IntersectionObserver" in window) {
       const frameOrnamentObserver = new IntersectionObserver(entries => {
         entries.forEach(({target, isIntersecting, intersectionRatio}) => {
-          target.classList.toggle("is-in-view", isIntersecting && intersectionRatio >= .15);
+          const inView = isIntersecting && intersectionRatio >= .15;
+          target.classList.toggle("is-in-view", inView);
+          if (inView && target.parentElement.classList.contains("has-revealed-frame")) {
+            target.classList.add("is-revealed");
+          }
         });
       }, {root: pageScroller, threshold: .15});
       frameOrnaments.forEach(ornament => frameOrnamentObserver.observe(ornament));
