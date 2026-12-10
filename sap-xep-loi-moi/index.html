@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sắp xếp trang lời mời • Bách &amp; Thư</title>
+<link rel="stylesheet" href="../styles.css?v=20261210-6">
+<style>
+html,body {width:auto;height:auto;margin:0;overflow:auto;background:#f7f4ee;}
+body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
+.editor {width:min(100% - 28px,840px);margin:28px auto 40px;}
+.editor h1 {font:600 clamp(1.55rem,4vw,2.15rem)/1.15 Georgia,serif;margin:0 0 8px;}
+.editor p.hint {margin:0 0 20px;max-width:62ch;color:#445249;}
+.workspace {display:grid;grid-template-columns:minmax(0,390px) minmax(235px,1fr);gap:24px;align-items:start;}
+.preview {width:min(100%,390px);aspect-ratio:390/680;overflow:hidden;box-shadow:0 0 0 1px #c4ab8c;justify-self:center;}
+.preview:focus-visible {outline:2px solid #17674f;outline-offset:3px;}
+.preview .page02-layout {transform:scale(var(--preview-scale,1));transform-origin:top left;}
+.preview .page02-layout *, .preview .page02-layout *::before {animation:none!important;transition:none!important;}
+.preview [data-move] {translate:var(--move-x,0px) var(--move-y,0px)!important;}
+.preview [data-pick] {touch-action:none;user-select:none;pointer-events:auto!important;cursor:grab;}
+.preview [data-pick]:active {cursor:grabbing;}
+.preview [data-selected] {outline:1px dashed #0b684f;outline-offset:2px;}
+.preview .p02-confetti-cluster[data-selected] {outline:none;}
+.preview .p02-confetti-cluster[data-selected] .p02-confetti-piece {outline:1px dashed #0b684f;}
+.panel {display:grid;gap:12px;align-content:start;padding:16px;border:1px solid #d9cdbb;border-radius:8px;background:#fffcf4;}
+.panel label,.panel legend {font-weight:600;}
+.panel select,.panel button,.panel textarea {font:inherit;border:1px solid #b4b8aa;border-radius:5px;color:inherit;background:#fffdf8;padding:.5rem .65rem;}
+.panel select {width:100%;}
+.panel button {cursor:pointer;min-height:42px;}
+.panel button:focus-visible,.panel select:focus-visible,.panel textarea:focus-visible {outline:2px solid #17674f;outline-offset:2px;}
+.panel .primary {background:#28513f;color:#fff;border-color:#28513f;}
+.panel .actions {display:flex;gap:8px;flex-wrap:wrap;}
+.nudge {border:0;margin:0;padding:0;}
+.nudge .actions {margin:6px 0;}
+.nudge button {min-width:43px;}
+#coordinates,#feedback {font-size:.9rem;margin:0;}
+#feedback:empty {display:none;}
+.panel textarea {width:100%;min-height:100px;font:13px/1.4 ui-monospace,monospace;resize:vertical;}
+@media (max-width:690px) {.editor {margin-top:18px;} .workspace {grid-template-columns:minmax(0,1fr);gap:16px;} .panel {width:min(100%,390px);justify-self:center;}}
+</style>
+</head>
+<body>
+<main class="editor">
+<h1>Sắp xếp trang lời mời</h1>
+<p class="hint">Kéo trực tiếp trên thiệp, hoặc chọn phần muốn chỉnh và dùng các nút mũi tên. Khi ưng bố cục, sao chép tọa độ rồi gửi lại trong chat.</p>
+<div class="workspace">
+<div class="preview" id="preview" tabindex="0" aria-label="Bản xem trước thiệp. Dùng các phím mũi tên để dịch chuyển phần đang chọn.">
+<section
+              class="invitation-page page02-layout is-nearby is-active is-entering"
+              id="page02Layout"
+              aria-label="Lễ thành hôn Bách và Thư"
+            >
+
+              <img
+                class="p02-background deferred-page02-asset"
+                src="../assets/page02-bg.webp"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+              <img
+                class="p02-frame deferred-page02-asset"
+                src="../assets/page02-frame.webp"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+              <img
+                class="p02-cloud p02-cloud--01 deferred-page02-asset"
+                src="../assets/page02-cloud-01.webp"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+              <img
+                class="p02-cloud p02-cloud--02 deferred-page02-asset"
+                src="../assets/page02-cloud-02.webp"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+              <img
+                class="p02-cloud p02-cloud--03 deferred-page02-asset"
+                src="../assets/page02-cloud-03.webp"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+              <img
+                class="p02-cloud p02-cloud--04 deferred-page02-asset"
+                src="../assets/page02-cloud-04.webp"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+
+              <div class="p02-greeting">
+                <p
+                  class="p02-invite"
+                >
+                  TRÂN TRỌNG KÍNH MỜI
+                </p>
+
+
+                <p
+                  class="p02-personalized-guest"
+                  id="personalizedGuestName">Anh Minh và chị Lan</p>
+              </div>
+
+
+              <p
+                class="p02-to"
+              >
+                TỚI DỰ
+              </p>
+
+
+              <p
+                class="p02-wedding-title"
+              >
+                LỄ THÀNH HÔN CỦA
+              </p>
+
+
+              <h1
+                class="p02-couple-names"
+              >
+
+                <span class="p02-name" style="transform: scaleX(1); font-weight: 400; font-size: 22px;">
+                  ĐỒNG THANH BÁCH
+                </span>
+
+                <span
+                  class="p02-ampersand"
+                  style="font-size: 19px; transform: scaleX(1); font-weight: 400;"
+                >
+                  &amp;
+                </span>
+
+                <span class="p02-name" style="transform: scaleX(1); font-weight: 400; font-size: 22px;">
+                  NGUYỄN ANH THƯ
+                </span>
+
+              </h1>
+
+
+              <img
+                class="p02-date-divider"
+                src="../assets/page03-title-divider.png"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+
+              <div class="p02-ceremony-info">
+
+                <p class="p02-time-line">
+
+                  <span>Vào lúc</span>
+
+                  <strong>
+                    18h00 thứ Hai ngày 04.01.2027
+                  </strong>
+
+                </p>
+
+                <p class="p02-at">
+
+                  <span>Tại</span>
+
+                  <strong>
+                    khách sạn Sheraton Hanoi
+                  </strong>
+
+                </p>
+
+                <p class="p02-venue-address">
+                  (<span class="venue-map-link">K5 Nghi Tàm, 11 Xuân Diệu, Tây Hồ, Hà Nội</span>)
+                </p>
+
+              </div>
+
+
+              <div class="p02-family-info">
+
+                <section class="p02-family">
+
+                  <h3 class="p02-family-title">
+                    NHÀ TRAI
+                  </h3>
+
+                  <p>Ông Đồng Thanh Tùng</p>
+
+                  <p>Bà Nguyễn Thị Thu Hương</p>
+
+                </section>
+
+
+                <section class="p02-family">
+
+                  <h3 class="p02-family-title">
+                    NHÀ GÁI
+                  </h3>
+
+                  <p>Ông Nguyễn Anh Thơ</p>
+
+                  <p>Bà Nguyễn Thị Thu Hương</p>
+
+                </section>
+
+              </div>
+
+
+              <div
+                class="p02-confetti-cluster"
+                aria-hidden="true"
+                style="left: -3px;"
+              >
+
+                <span class="p02-confetti-piece p02-confetti-piece--01"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--02"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--03"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--04"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--05"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--06"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--07"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--08"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--09"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--10"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--11"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--12"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--13"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--14"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--15"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--16"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--17"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--18"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--19"></span>
+                <span class="p02-confetti-piece p02-confetti-piece--20"></span>
+
+              </div>
+
+
+              <div
+                class="p02-procession"
+                aria-hidden="true"
+                style="left: 15px;"
+              >
+
+                <img
+                  class="p02-procession-item p02-flag-bearer deferred-page02-asset"
+                  src="../assets/page02-flag-bearer.webp"
+                  alt=""
+                  draggable="false"
+                  decoding="async"
+                />
+
+                <img
+                  class="p02-procession-item p02-couple deferred-page02-asset"
+                  src="../assets/page02-couple.webp"
+                  alt=""
+                  draggable="false"
+                  decoding="async"
+                />
+
+                <img
+                  class="p02-procession-item p02-lion-dance deferred-page02-asset"
+                  src="../assets/page02-lion-dance.webp"
+                  alt=""
+                  draggable="false"
+                  decoding="async"
+                />
+
+                <img
+                  class="p02-procession-item p02-drummer deferred-page02-asset"
+                  src="../assets/page02-drummer.webp"
+                  alt=""
+                  draggable="false"
+                  decoding="async"
+                />
+
+              </div>
+
+
+              <img
+                class="p02-bottom-ornament deferred-page02-asset"
+                src="../assets/page02-bottom-ornament.webp"
+                alt=""
+                draggable="false"
+                decoding="async"
+              />
+
+            </section>
+</div>
+<div class="panel">
+<label for="item">Chọn phần cần chỉnh</label>
+<select id="item"></select>
+<p id="coordinates"></p>
+<fieldset class="nudge">
+<legend>Dịch 1 px</legend>
+<div class="actions">
+<button type="button" data-step="-1,0" aria-label="Sang trái">←</button>
+<button type="button" data-step="0,-1" aria-label="Lên">↑</button>
+<button type="button" data-step="0,1" aria-label="Xuống">↓</button>
+<button type="button" data-step="1,0" aria-label="Sang phải">→</button>
+</div>
+</fieldset>
+<div class="actions">
+<button type="button" id="resetItem">Đặt lại phần này</button>
+<button type="button" id="resetAll">Đặt lại tất cả</button>
+</div>
+<div class="actions">
+<button type="button" id="copy" class="primary">Sao chép bố cục</button>
+<button type="button" id="download">Tải JSON</button>
+</div>
+<p id="feedback" role="status"></p>
+<textarea id="exportText" aria-label="Tọa độ bố cục để sao chép" readonly hidden></textarea>
+</div>
+</div>
+</main>
+<script>
+(() => {
+  const targets = [["invite",".p02-invite","Trân trọng kính mời"],["guest",".p02-personalized-guest","Tên khách mời (mẫu)"],["to",".p02-to","Tới dự"],["ceremony-title",".p02-wedding-title","Lễ thành hôn của"],["names",".p02-couple-names","Tên cô dâu và chú rể"],["divider",".p02-date-divider","Hoa văn phân cách"],["ceremony-info",".p02-ceremony-info","Giờ, ngày và địa chỉ"],["family",".p02-family-info","Thông tin hai nhà"],["cloud-1",".p02-cloud--01","Mây lớn bên trái"],["cloud-2",".p02-cloud--02","Mây lớn bên phải"],["cloud-3",".p02-cloud--03","Mây nhỏ bên trái"],["cloud-4",".p02-cloud--04","Mây nhỏ bên phải"],["confetti",".p02-confetti-cluster","Cụm pháo hoa"],["flag",".p02-flag-bearer","Người cầm cờ"],["couple",".p02-procession-item.p02-couple","Cặp đôi minh họa"],["lion",".p02-lion-dance","Múa lân"],["drummer",".p02-drummer","Người đánh trống"],["ornament",".p02-bottom-ornament","Hoa văn chân khung"]];
+  const page = document.getElementById('page02Layout');
+  const preview = document.getElementById('preview');
+  const item = document.getElementById('item');
+  const coordinates = document.getElementById('coordinates');
+  const feedback = document.getElementById('feedback');
+  const exportText = document.getElementById('exportText');
+  const nodes = new Map();
+  const storageKey = 'bach-thu-invite-layout-20261210-6';
+  let offsets = {};
+  let drag;
+  let scale = 1;
+
+  try {
+    offsets = JSON.parse(localStorage.getItem(storageKey) || '{}') || {};
+  } catch {
+    offsets = {};
+  }
+  page.style.setProperty('--p02-confetti-sprite', "url('../assets/page06-confetti.webp')");
+  for (const [key, selector, label] of targets) {
+    const node = page.querySelector(selector);
+    nodes.set(key, node);
+    node.dataset.move = key;
+    if (key === 'confetti') {
+      for (const piece of node.children) piece.dataset.pick = key;
+    } else {
+      node.dataset.pick = key;
+    }
+    item.add(new Option(label, key));
+    const { x, y } = offsets[key] || {};
+    if (!Number.isFinite(x) || !Number.isFinite(y)) delete offsets[key];
+    paint(key);
+  }
+
+  function position(key) {
+    return offsets[key] || { x: 0, y: 0 };
+  }
+
+  function paint(key) {
+    const { x, y } = position(key);
+    const node = nodes.get(key);
+    node.style.setProperty('--move-x', x + 'px');
+    node.style.setProperty('--move-y', y + 'px');
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(offsets));
+    } catch {
+      // Export remains available when local storage is blocked.
+    }
+    if (!exportText.hidden) exportText.value = layoutText();
+  }
+
+  function select(key) {
+    page.querySelector('[data-selected]')?.removeAttribute('data-selected');
+    item.value = key;
+    nodes.get(key).setAttribute('data-selected', '');
+    const { x, y } = position(key);
+    coordinates.textContent = 'So với bản hiện tại · X ' + x + ' px · Y ' + y + ' px';
+  }
+
+  function move(key, x, y) {
+    x = Math.max(-360, Math.min(360, Math.round(x)));
+    y = Math.max(-620, Math.min(620, Math.round(y)));
+    if (x || y) offsets[key] = { x, y };
+    else delete offsets[key];
+    paint(key);
+    select(key);
+  }
+
+  new ResizeObserver(() => {
+    scale = preview.clientWidth / 390;
+    preview.style.setProperty('--preview-scale', scale);
+  }).observe(preview);
+
+  preview.addEventListener('pointerdown', (event) => {
+    const key = event.target.closest('[data-pick]')?.dataset.pick;
+    if (!key || event.button !== 0 || drag) return;
+    event.preventDefault();
+    preview.focus({ preventScroll: true });
+    select(key);
+    drag = { key, id: event.pointerId, px: event.clientX, py: event.clientY, ...position(key) };
+    preview.setPointerCapture(event.pointerId);
+  });
+
+  preview.addEventListener('pointermove', (event) => {
+    if (!drag || drag.id !== event.pointerId) return;
+    move(drag.key, drag.x + (event.clientX - drag.px) / scale, drag.y + (event.clientY - drag.py) / scale);
+  });
+
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+    preview.addEventListener(type, (event) => {
+      if (drag?.id !== event.pointerId) return;
+      drag = undefined;
+      save();
+    });
+  }
+
+  function nudge(dx, dy) {
+    const key = item.value;
+    const { x, y } = position(key);
+    move(key, x + dx, y + dy);
+    save();
+  }
+
+  preview.addEventListener('keydown', (event) => {
+    const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    if (!Object.hasOwn(directions, event.key)) return;
+    event.preventDefault();
+    const step = event.shiftKey ? 10 : 1;
+    nudge(...directions[event.key].map((value) => value * step));
+  });
+
+  item.addEventListener('change', () => select(item.value));
+  document.querySelectorAll('[data-step]').forEach((button) => {
+    button.addEventListener('click', () => nudge(...button.dataset.step.split(',').map(Number)));
+  });
+  document.getElementById('resetItem').addEventListener('click', () => {
+    move(item.value, 0, 0);
+    save();
+  });
+  document.getElementById('resetAll').addEventListener('click', () => {
+    offsets = {};
+    for (const key of nodes.keys()) paint(key);
+    select(item.value);
+    save();
+  });
+
+  function layoutText() {
+    return JSON.stringify({
+      page: 'version-1-loi-moi',
+      base: '75cae6ded39f8a4a8eb31ef1f55e53d9b77eb36e',
+      artboard: { width: 390, height: 680 },
+      offsets: Object.fromEntries(targets.filter(([key]) => offsets[key]).map(([key]) => [key, offsets[key]]))
+    }, null, 2);
+  }
+
+  document.getElementById('copy').addEventListener('click', async () => {
+    const text = layoutText();
+    try {
+      await navigator.clipboard.writeText(text);
+      feedback.textContent = 'Đã sao chép. Bạn có thể dán tọa độ vào chat.';
+    } catch {
+      exportText.value = text;
+      exportText.hidden = false;
+      exportText.select();
+      feedback.textContent = 'Sao chép phần tọa độ đã chọn rồi dán vào chat.';
+    }
+  });
+  document.getElementById('download').addEventListener('click', () => {
+    const url = URL.createObjectURL(new Blob([layoutText()], { type: 'application/json' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bo-cuc-loi-moi.json';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    feedback.textContent = 'Bạn có thể gửi tệp JSON vừa tải vào chat.';
+  });
+  select('invite');
+})();
+</script>
+</body>
+</html>
