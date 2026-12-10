@@ -3190,7 +3190,7 @@
      PAGE ACTIVATION
   ======================================================= */
 
-  function activatePage(index) {
+  function activatePage(index, direction = "down") {
 
     const safeIndex =
       Math.max(
@@ -3212,6 +3212,10 @@
           pageIndex ===
           safeIndex;
 
+
+        if (active && page.querySelector(".invitation-frame")) {
+          page.dataset.frameEntry = direction;
+        }
 
         page.classList.toggle(
           "is-active",
@@ -3411,21 +3415,29 @@
             activePageIndex
           ) {
 
-            activePageIndex =
-              index;
-
-
-            setNearbyPages(
-              index
-            );
-
-
-            activatePage(
-              index
-            );
+            const direction = index < activePageIndex ? "up" : "down";
+            activePageIndex = index;
+            setNearbyPages(index);
+            activatePage(index, direction);
           }
         }
       );
+  }
+
+
+  // Reveal the footer when it reaches the viewport, even during a slow swipe.
+  const frameOrnaments = pageScroller?.querySelectorAll(".invitation-frame-ornament");
+  if (frameOrnaments?.length) {
+    if ("IntersectionObserver" in window) {
+      const frameOrnamentObserver = new IntersectionObserver(entries => {
+        entries.forEach(({target, isIntersecting, intersectionRatio}) => {
+          target.classList.toggle("is-in-view", isIntersecting && intersectionRatio >= .15);
+        });
+      }, {root: pageScroller, threshold: .15});
+      frameOrnaments.forEach(ornament => frameOrnamentObserver.observe(ornament));
+    } else {
+      frameOrnaments.forEach(ornament => ornament.classList.add("is-in-view"));
+    }
   }
 
 

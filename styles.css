@@ -512,6 +512,37 @@ img {
 }
 
 
+@media (prefers-reduced-motion: no-preference) {
+  .invitation-page {
+    --frame-entry-offset: 12px;
+  }
+
+  .invitation-page[data-frame-entry="up"] {
+    --frame-entry-offset: -12px;
+  }
+
+  .invitation-page.is-active > .invitation-frame {
+    animation: invitation-frame-enter 420ms ease-out;
+  }
+
+  .invitation-page.is-active > .invitation-frame-ornament.is-in-view {
+    animation: invitation-frame-enter 420ms ease-out 100ms backwards;
+  }
+
+  @keyframes invitation-frame-enter {
+    from {
+      opacity: .55;
+      translate: 0 var(--frame-entry-offset);
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}
+
+
 /* =========================================================
    AMBIENT
 ========================================================= */
