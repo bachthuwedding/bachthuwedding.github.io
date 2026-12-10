@@ -3910,6 +3910,56 @@ p:nth-child(3) {
 }
 
 
+/* Approved invitation positions. The standalone layout editor uses the original coordinates. */
+
+.site-shell .page02-layout .p02-to {
+  top: 127.5px;
+}
+
+.site-shell .page02-layout .p02-wedding-title {
+  top: 154.5px;
+}
+
+.site-shell .page02-layout .p02-couple-names {
+  top: 194px;
+}
+
+.site-shell .page02-layout .p02-date-divider {
+  top: 290px;
+}
+
+.site-shell .page02-layout .p02-ceremony-info {
+  top: 309px;
+}
+
+.site-shell .page02-layout .p02-family-info {
+  top: 400px;
+}
+
+.site-shell .page02-layout .p02-cloud--01 {
+  left: 32px;
+  top: 91px;
+}
+
+.site-shell .page02-layout .p02-cloud--02 {
+  right: 23px;
+  top: 114px;
+}
+
+.site-shell .page02-layout .p02-cloud--04 {
+  right: 23px;
+  top: 261px;
+}
+
+.site-shell .page02-layout .p02-confetti-cluster {
+  top: 66px;
+  bottom: -1px;
+}
+
+.site-shell .page02-layout .p02-procession {
+  bottom: 27px;
+}
+
 /* Hình người Page 02 đứng yên, không sway liên tục. */
 .p02-procession-item {
   animation: none !important;
