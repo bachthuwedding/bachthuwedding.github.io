@@ -530,7 +530,7 @@ img {
   }
 
   .invitation-page > .invitation-frame-ornament.is-revealed {
-    animation: invitation-frame-enter 540ms ease-out 100ms both;
+    animation: invitation-frame-enter 320ms ease-out 40ms both;
   }
 
   @keyframes invitation-frame-enter {
