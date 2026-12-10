@@ -5362,10 +5362,12 @@
   ======================================================= */
 
   function markInvitationOpened() {
+    const referrer = document.referrer ? new URL(document.referrer) : null;
+    const fromGuestSheet =
+      referrer?.origin === "https://docs.google.com" &&
+      referrer.pathname.startsWith(`/spreadsheets/d/${SPREADSHEET_ID}/`);
 
-    if (
-      !currentGuestSlug
-    ) {
+    if (!currentGuestSlug || urlParams.get("preview") === "1" || fromGuestSheet) {
 
       return;
     }
