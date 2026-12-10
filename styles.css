@@ -556,28 +556,28 @@ img {
 
 .p02-cloud--01 {
   left: 28px;
-  top: 116px;
+  top: 122px;
 
   width: 88px;
 }
 
 .p02-cloud--02 {
   right: 19px;
-  top: 133px;
+  top: 139px;
 
   width: 80px;
 }
 
 .p02-cloud--03 {
   left: 18px;
-  top: 219px;
+  top: 195px;
 
   width: 65px;
 }
 
 .p02-cloud--04 {
   right: 28px;
-  top: 265px;
+  top: 241px;
 
   width: 65px;
 }
@@ -1026,7 +1026,8 @@ img {
 
   inset: 0;
 
-  top: 65px;
+  top: 41px;
+  bottom: 24px;
   left: -5px;
 
   scale: .8;
@@ -1800,7 +1801,7 @@ img {
 /* DEVTOOLS EVENT 02 */
 
 .p03-event--02 {
-  left: 56px;
+  left: 68px;
   top: 213px;
 
   width: 170px;
