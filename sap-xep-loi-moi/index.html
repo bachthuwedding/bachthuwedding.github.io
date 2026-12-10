@@ -29,6 +29,8 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
 .panel select {width:100%;}
 .panel button {cursor:pointer;min-height:42px;}
 .panel button:focus-visible,.panel select:focus-visible,.panel textarea:focus-visible {outline:2px solid #17674f;outline-offset:2px;}
+.panel button[aria-pressed="true"] {background:#e2eddf;border-color:#28513f;}
+.panel button:disabled {opacity:.55;cursor:default;}
 .panel .primary {background:#28513f;color:#fff;border-color:#28513f;}
 .panel .actions {display:flex;gap:8px;flex-wrap:wrap;}
 .nudge {border:0;margin:0;padding:0;}
@@ -43,7 +45,7 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
 <body>
 <main class="editor">
 <h1>Sắp xếp trang lời mời</h1>
-<p class="hint">Kéo trực tiếp trên thiệp, hoặc chọn phần muốn chỉnh và dùng các nút mũi tên. Khi ưng bố cục, sao chép tọa độ rồi gửi lại trong chat.</p>
+<p class="hint">Kéo trực tiếp trên thiệp hoặc dùng các nút mũi tên. Để chọn nhiều phần, giữ Ctrl hoặc ⌘ khi bấm, hoặc bật “Chọn nhiều” rồi chạm vào từng phần.</p>
 <div class="workspace">
 <div class="preview" id="preview" tabindex="0" aria-label="Bản xem trước thiệp. Dùng các phím mũi tên để dịch chuyển phần đang chọn.">
 <section
@@ -302,7 +304,11 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
 </div>
 <div class="panel">
 <label for="item">Chọn phần cần chỉnh</label>
-<select id="item"></select>
+<select id="item"><option value="" disabled>Chọn một phần</option></select>
+<div class="actions">
+<button type="button" id="multiSelect" aria-pressed="false">Chọn nhiều</button>
+<button type="button" id="clearSelection">Bỏ chọn</button>
+</div>
 <p id="coordinates"></p>
 <fieldset class="nudge">
 <legend>Dịch 1 px</legend>
@@ -314,7 +320,7 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
 </div>
 </fieldset>
 <div class="actions">
-<button type="button" id="resetItem">Đặt lại phần này</button>
+<button type="button" id="resetItem">Đặt lại phần đã chọn</button>
 <button type="button" id="resetAll">Đặt lại tất cả</button>
 </div>
 <div class="actions">
@@ -336,6 +342,11 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
   const feedback = document.getElementById('feedback');
   const exportText = document.getElementById('exportText');
   const nodes = new Map();
+  const selected = new Set();
+  const multiSelect = document.getElementById('multiSelect');
+  const clearSelection = document.getElementById('clearSelection');
+  const resetItem = document.getElementById('resetItem');
+  const stepButtons = [...document.querySelectorAll('[data-step]')];
   const storageKey = 'bach-thu-invite-layout-20261210-6';
   let offsets = {};
   let drag;
@@ -382,21 +393,50 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
     if (!exportText.hidden) exportText.value = layoutText();
   }
 
-  function select(key) {
-    page.querySelector('[data-selected]')?.removeAttribute('data-selected');
-    item.value = key;
-    nodes.get(key).setAttribute('data-selected', '');
-    const { x, y } = position(key);
-    coordinates.textContent = 'So với bản hiện tại · X ' + x + ' px · Y ' + y + ' px';
+  function updateSelection() {
+    for (const [key, node] of nodes) node.toggleAttribute('data-selected', selected.has(key));
+    const singleKey = selected.size === 1 ? selected.values().next().value : '';
+    item.value = singleKey;
+    clearSelection.disabled = resetItem.disabled = selected.size === 0;
+    for (const button of stepButtons) button.disabled = selected.size === 0;
+    if (singleKey) {
+      const { x, y } = position(singleKey);
+      coordinates.textContent = 'So với bản hiện tại · X ' + x + ' px · Y ' + y + ' px';
+    } else {
+      coordinates.textContent = selected.size ? 'Đã chọn ' + selected.size + ' phần' : 'Chưa chọn phần nào';
+    }
+  }
+
+  function selectOnly(key) {
+    selected.clear();
+    selected.add(key);
+    updateSelection();
+  }
+
+  function toggleSelection(key) {
+    if (selected.has(key)) selected.delete(key);
+    else selected.add(key);
+    updateSelection();
   }
 
   function move(key, x, y) {
-    x = Math.max(-360, Math.min(360, Math.round(x)));
-    y = Math.max(-620, Math.min(620, Math.round(y)));
     if (x || y) offsets[key] = { x, y };
     else delete offsets[key];
     paint(key);
-    select(key);
+  }
+
+  function selectionPositions() {
+    return [...selected].map((key) => ({ key, ...position(key) }));
+  }
+
+  function moveGroup(group, dx, dy) {
+    if (!group.length) return;
+    const xs = group.map(({ x }) => x);
+    const ys = group.map(({ y }) => y);
+    dx = Math.max(-360 - Math.min(...xs), Math.min(360 - Math.max(...xs), Math.round(dx)));
+    dy = Math.max(-620 - Math.min(...ys), Math.min(620 - Math.max(...ys), Math.round(dy)));
+    for (const { key, x, y } of group) move(key, x + dx, y + dy);
+    updateSelection();
   }
 
   new ResizeObserver(() => {
@@ -409,28 +449,42 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
     if (!key || event.button !== 0 || drag) return;
     event.preventDefault();
     preview.focus({ preventScroll: true });
-    select(key);
-    drag = { key, id: event.pointerId, px: event.clientX, py: event.clientY, ...position(key) };
+    const additive = event.ctrlKey || event.metaKey || multiSelect.getAttribute('aria-pressed') === 'true';
+    const wasSelected = selected.has(key);
+    if (!wasSelected) {
+      if (additive) toggleSelection(key);
+      else selectOnly(key);
+    }
+    drag = {
+      key, additive, wasSelected, positions: selectionPositions(),
+      id: event.pointerId, px: event.clientX, py: event.clientY, moved: false
+    };
     preview.setPointerCapture(event.pointerId);
   });
 
   preview.addEventListener('pointermove', (event) => {
     if (!drag || drag.id !== event.pointerId) return;
-    move(drag.key, drag.x + (event.clientX - drag.px) / scale, drag.y + (event.clientY - drag.py) / scale);
+    const dx = event.clientX - drag.px;
+    const dy = event.clientY - drag.py;
+    if (!drag.moved && Math.hypot(dx, dy) < 3) return;
+    drag.moved = true;
+    moveGroup(drag.positions, dx / scale, dy / scale);
   });
 
   for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
     preview.addEventListener(type, (event) => {
       if (drag?.id !== event.pointerId) return;
+      if (type === 'pointerup' && !drag.moved && drag.wasSelected) {
+        if (drag.additive) toggleSelection(drag.key);
+        else selectOnly(drag.key);
+      }
       drag = undefined;
       save();
     });
   }
 
   function nudge(dx, dy) {
-    const key = item.value;
-    const { x, y } = position(key);
-    move(key, x + dx, y + dy);
+    moveGroup(selectionPositions(), dx, dy);
     save();
   }
 
@@ -442,18 +496,33 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
     nudge(...directions[event.key].map((value) => value * step));
   });
 
-  item.addEventListener('change', () => select(item.value));
-  document.querySelectorAll('[data-step]').forEach((button) => {
-    button.addEventListener('click', () => nudge(...button.dataset.step.split(',').map(Number)));
+  multiSelect.addEventListener('click', () => {
+    const pressed = multiSelect.getAttribute('aria-pressed') === 'true';
+    multiSelect.setAttribute('aria-pressed', String(!pressed));
   });
-  document.getElementById('resetItem').addEventListener('click', () => {
-    move(item.value, 0, 0);
+  clearSelection.addEventListener('click', () => {
+    selected.clear();
+    updateSelection();
+  });
+  item.addEventListener('change', (event) => {
+    if (multiSelect.getAttribute('aria-pressed') === 'true' || event.ctrlKey || event.metaKey) {
+      toggleSelection(item.value);
+    } else {
+      selectOnly(item.value);
+    }
+  });
+  for (const button of stepButtons) {
+    button.addEventListener('click', () => nudge(...button.dataset.step.split(',').map(Number)));
+  }
+  resetItem.addEventListener('click', () => {
+    for (const key of selected) move(key, 0, 0);
+    updateSelection();
     save();
   });
   document.getElementById('resetAll').addEventListener('click', () => {
     offsets = {};
     for (const key of nodes.keys()) paint(key);
-    select(item.value);
+    updateSelection();
     save();
   });
 
@@ -487,7 +556,7 @@ body {display:block;color:#24382f;font:16px/1.45 system-ui,sans-serif;}
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     feedback.textContent = 'Bạn có thể gửi tệp JSON vừa tải vào chat.';
   });
-  select('invite');
+  selectOnly('invite');
 })();
 </script>
 </body>
