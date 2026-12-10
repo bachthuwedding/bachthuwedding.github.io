@@ -865,14 +865,9 @@ img {
   font-weight: 400;
 }
 
-.p02-lunar-date {
-  margin-top:
-    5px !important;
-
-  color:
-    var(--invitation-green);
-
-  font-size: 10.5px;
+.venue-map-link {
+  color: inherit;
+  text-underline-offset: 2px;
 }
 
 .p02-at {
@@ -1379,28 +1374,28 @@ img {
 
 .p03-cloud--01 {
   left: 33px;
-  top: 78px;
+  top: 96px;
 
   width: 81px;
 }
 
 .p03-cloud--02 {
   left: 19px;
-  top: 395px;
+  top: 413px;
 
   width: 53px;
 }
 
 .p03-cloud--03 {
   right: 18px;
-  top: 100px;
+  top: 118px;
 
   width: 56px;
 }
 
 .p03-cloud--04 {
   right: 42px;
-  top: 545px;
+  top: 563px;
 
   width: 63px;
 }
@@ -1551,7 +1546,7 @@ img {
   z-index: 14;
 
   left: 114px;
-  top: 95px;
+  top: 113px;
 
   width: 168px;
 
@@ -1623,7 +1618,7 @@ img {
   --p03-speed: 2320ms;
 
   left: 210px;
-  top: 145px;
+  top: 163px;
 
   width: 140px;
 }
@@ -1633,7 +1628,7 @@ img {
   --p03-speed: 2160ms;
 
   left: 38px;
-  top: 285px;
+  top: 303px;
 
   width: 135px;
 }
@@ -1643,7 +1638,7 @@ img {
   --p03-speed: 1880ms;
 
   left: 190px;
-  top: 423px;
+  top: 441px;
 
   width: 136px;
 }
@@ -1805,7 +1800,7 @@ img {
 
 .p03-event--02 {
   left: 88px;
-  top: 177px;
+  top: 195px;
 
   width: 170px;
 }
@@ -1833,12 +1828,12 @@ img {
 
 .p03-event--03 {
   left: 215px;
-  top: 307px;
+  top: 325px;
 }
 
 .p03-event--04 {
   left: 50px;
-  top: 445px;
+  top: 463px;
 }
 
 
@@ -1882,22 +1877,17 @@ img {
   white-space: nowrap;
 }
 
-.p03-location
-> div
-> span {
+.p03-location .venue-map-link {
   position: relative;
-
   left: -15px;
+}
 
+.p03-location .venue-map-link > span {
   display: block;
-
   white-space: nowrap;
 }
 
-.p03-event--04
-.p03-location
-> div
-> span {
+.p03-event--04 .venue-map-link {
   left: 0;
 }
 
