@@ -555,29 +555,29 @@ img {
 ========================================================= */
 
 .p02-cloud--01 {
-  left: 28px;
-  top: 122px;
+  left: 24px;
+  top: 105px;
 
   width: 88px;
 }
 
 .p02-cloud--02 {
-  right: 19px;
-  top: 139px;
+  right: 15px;
+  top: 119px;
 
   width: 80px;
 }
 
 .p02-cloud--03 {
   left: 18px;
-  top: 195px;
+  top: 218px;
 
   width: 65px;
 }
 
 .p02-cloud--04 {
   right: 28px;
-  top: 241px;
+  top: 264px;
 
   width: 65px;
 }
@@ -1818,13 +1818,6 @@ img {
   top: -21px;
 
   width: 185px;
-
-  font-size: 8.7px;
-}
-
-.p03-event--02
-.p03-location strong {
-  font-size: 9.5px;
 }
 
 
