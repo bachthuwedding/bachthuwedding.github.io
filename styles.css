@@ -1831,16 +1831,6 @@ img {
 }
 
 
-/* Bạn đã hide hai dòng địa chỉ này trong DevTools */
-
-.p03-event--02
-.p03-location
-> div
-> span {
-  display: none;
-}
-
-
 .p03-event--03 {
   left: 215px;
   top: 307px;

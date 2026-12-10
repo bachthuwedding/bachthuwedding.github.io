@@ -409,7 +409,9 @@
 
   let pageMode = false;
 
-  let musicStarted = false;
+  let musicRequested = false;
+  let musicPlaybackAttempt = 0;
+  let musicPageHidden = false;
 
   let musicFadeRaf = 0;
 
@@ -2578,34 +2580,15 @@
     }
 
 
-    /* ===================================================
-       RSVP NAME
-
-       J nếu đã nhập.
-       Nếu chưa thì D.
-    =================================================== */
-
-    if (
-      rsvpGuestName
-    ) {
-
-      if (
-        response.rsvpName
-      ) {
-
-        rsvpGuestName.value =
-          normalizeText(
-            response.rsvpName
-          );
-
-      } else if (
-        response.name
-      ) {
-
-        rsvpGuestName.value =
-          normalizeText(
-            response.name
-          );
+    if (rsvpGuestName) {
+      if (!useFlowLayout) {
+        // Version 1 uses the same column F value on the card and in the form.
+        rsvpGuestName.value = displayName;
+      } else {
+        const savedName = response.rsvpName || response.name;
+        if (savedName) {
+          rsvpGuestName.value = normalizeText(savedName);
+        }
       }
     }
 
@@ -3674,219 +3657,100 @@
   }
 
 
-  function startWeddingMusic() {
+  function canPlayWeddingMusic() {
+    return useFlowLayout || (!document.hidden && !musicPageHidden);
+  }
 
-    if (
-      !weddingMusic
-    ) {
 
+  function playWeddingMusic(volume, fadeDuration) {
+    if (!weddingMusic) {
       return;
     }
 
+    musicRequested = true;
 
-    ensureWeddingMusicSource();
-
-
-    cancelAnimationFrame(
-      musicFadeRaf
-    );
-
-
-    weddingMusic.volume =
-      .12;
-
-
-    const playPromise =
-      weddingMusic.play();
-
-
-    musicStarted =
-      true;
-
-
-    updateMusicToggle(
-      true
-    );
-
-
-    if (
-      playPromise
-      &&
-      typeof playPromise.then ===
-        "function"
-    ) {
-
-      playPromise
-        .then(
-          () => {
-
-            fadeWeddingMusic(
-              MUSIC_VOLUME,
-              480
-            );
-          }
-        )
-        .catch(
-          () => {
-
-            /*
-              Một số in-app browser vẫn có thể chặn play().
-              Khi đó giữ nút nhạc visible để khách tự chạm bật.
-            */
-
-            musicStarted =
-              false;
-
-
-            weddingMusic.pause();
-
-
-            updateMusicToggle(
-              false
-            );
-          }
-        );
-
-
-    } else {
-
-      fadeWeddingMusic(
-        MUSIC_VOLUME,
-        480
-      );
+    if (!canPlayWeddingMusic()) {
+      return;
     }
+
+    const attempt = ++musicPlaybackAttempt;
+    ensureWeddingMusicSource();
+    cancelAnimationFrame(musicFadeRaf);
+    weddingMusic.volume = volume;
+
+    const playback = weddingMusic.play();
+    updateMusicToggle(true);
+
+    Promise.resolve(playback).then(() => {
+      if (attempt === musicPlaybackAttempt && canPlayWeddingMusic()) {
+        fadeWeddingMusic(MUSIC_VOLUME, fadeDuration);
+      }
+    }).catch(() => {
+      if (attempt === musicPlaybackAttempt) {
+        musicRequested = false;
+        weddingMusic.pause();
+        updateMusicToggle(false);
+      }
+    });
+  }
+
+
+  function startWeddingMusic() {
+    playWeddingMusic(.12, 480);
   }
 
 
   function pauseWeddingMusic() {
-
-    if (
-      !weddingMusic
-    ) {
-
-      return;
-    }
-
-
-    updateMusicToggle(
-      false
-    );
-
-
-    fadeWeddingMusic(
-      0,
-      320,
-      () => {
-
-        weddingMusic.pause();
-      }
-    );
+    musicRequested = false;
+    musicPlaybackAttempt++;
+    updateMusicToggle(false);
+    fadeWeddingMusic(0, 320, () => weddingMusic.pause());
   }
 
 
   function resumeWeddingMusic() {
-
-    if (
-      !weddingMusic
-    ) {
-
-      return;
-    }
+    playWeddingMusic(Math.min(weddingMusic.volume, .03), 420);
+  }
 
 
-    ensureWeddingMusicSource();
-
-
-    cancelAnimationFrame(
-      musicFadeRaf
-    );
-
-
-    weddingMusic.volume =
-      Math.min(
-        weddingMusic.volume,
-        .03
-      );
-
-
-    const playPromise =
-      weddingMusic.play();
-
-
-    updateMusicToggle(
-      true
-    );
-
-
-    if (
-      playPromise
-      &&
-      typeof playPromise.then ===
-        "function"
-    ) {
-
-      playPromise
-        .then(
-          () => {
-
-            musicStarted =
-              true;
-
-
-            fadeWeddingMusic(
-              MUSIC_VOLUME,
-              420
-            );
-          }
-        )
-        .catch(
-          () => {
-
-            musicStarted =
-              false;
-
-
-            updateMusicToggle(
-              false
-            );
-          }
-        );
-
-
-    } else {
-
-      musicStarted =
-        true;
-
-
-      fadeWeddingMusic(
-        MUSIC_VOLUME,
-        420
-      );
+  function syncWeddingMusicVisibility() {
+    if (!canPlayWeddingMusic()) {
+      musicPlaybackAttempt++;
+      cancelAnimationFrame(musicFadeRaf);
+      if (!weddingMusic.paused || musicRequested) {
+        weddingMusic.pause();
+        updateMusicToggle(false);
+      }
+    } else if (musicRequested && weddingMusic.paused) {
+      resumeWeddingMusic();
     }
   }
 
 
-  musicToggle
-    ?.addEventListener(
-      "click",
-      () => {
-
-        if (
-          weddingMusic
-          &&
-          !weddingMusic.paused
-        ) {
-
-          pauseWeddingMusic();
-
-          return;
-        }
+  if (weddingMusic && !useFlowLayout) {
+    document.addEventListener("visibilitychange", syncWeddingMusicVisibility);
+    window.addEventListener("pagehide", () => {
+      musicPageHidden = true;
+      syncWeddingMusicVisibility();
+    });
+    window.addEventListener("pageshow", () => {
+      musicPageHidden = false;
+      syncWeddingMusicVisibility();
+    });
+  }
 
 
-        resumeWeddingMusic();
-      }
-    );
+  musicToggle?.addEventListener("click", () => {
+    if (!weddingMusic) {
+      return;
+    }
+
+    if (musicRequested) {
+      pauseWeddingMusic();
+    } else {
+      resumeWeddingMusic();
+    }
+  });
 
 
   /* =======================================================
