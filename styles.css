@@ -521,17 +521,21 @@ img {
     --frame-entry-offset: -12px;
   }
 
+  .invitation-page > :is(.invitation-frame, .invitation-frame-ornament) {
+    opacity: 0;
+  }
+
   .invitation-page.is-active > .invitation-frame {
-    animation: invitation-frame-enter 420ms ease-out;
+    animation: invitation-frame-enter 540ms ease-out both;
   }
 
   .invitation-page.is-active > .invitation-frame-ornament.is-in-view {
-    animation: invitation-frame-enter 420ms ease-out 100ms backwards;
+    animation: invitation-frame-enter 540ms ease-out 100ms both;
   }
 
   @keyframes invitation-frame-enter {
     from {
-      opacity: .55;
+      opacity: 0;
       translate: 0 var(--frame-entry-offset);
     }
 
