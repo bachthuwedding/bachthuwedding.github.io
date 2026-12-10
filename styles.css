@@ -713,6 +713,34 @@ img {
   display: none;
 }
 
+.p02-greeting {
+  position: absolute;
+  z-index: 20;
+  inset: auto 0 579px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.p02-greeting .p02-invite {
+  position: static;
+  line-height: 17px;
+  transform: scaleX(.94);
+}
+
+.p02-greeting .p02-personalized-guest {
+  position: static !important;
+  transform: none !important;
+  min-height: 22.5px;
+  overflow-wrap: anywhere;
+}
+
+.p02-greeting .p02-personalized-guest[hidden] {
+  display: block !important;
+  visibility: hidden !important;
+}
+
 
 .p02-to {
   top: 100px;
@@ -789,7 +817,7 @@ img {
   position: absolute;
   z-index: 20;
   left: 50%;
-  top: 297px;
+  top: 273px;
   width: 112px;
   height: 15px;
   object-fit: contain;
@@ -803,7 +831,7 @@ img {
   z-index: 21;
 
   left: 50%;
-  top: 315px;
+  top: 291px;
 
   width: 345px;
 
@@ -878,7 +906,7 @@ img {
   z-index: 22;
 
   left: 50%;
-  top: 406px;
+  top: 382px;
 
   display: grid;
 
@@ -1219,7 +1247,7 @@ img {
   z-index: 30;
 
   left: 11px;
-  bottom: 30px;
+  bottom: 54px;
 
   width: 390px;
   height: 196px;
@@ -1772,7 +1800,7 @@ img {
 /* DEVTOOLS EVENT 02 */
 
 .p03-event--02 {
-  left: 88px;
+  left: 56px;
   top: 213px;
 
   width: 170px;
@@ -2778,7 +2806,7 @@ img {
   z-index: 9;
 
   left: 50%;
-  top: 136px;
+  top: 156.5px;
 
   width: 112px;
 
@@ -3858,18 +3886,20 @@ p:nth-child(3) {
 }
 
 .p02-to {
-  top: 109px;
+  top: 114.5px;
+  line-height: 16px;
   font-size: 14px;
 }
 
-.page02-layout .p02-wedding-title:nth-of-type(4) {
-  top: 137px;
+.page02-layout .p02-wedding-title {
+  top: 142.5px;
+  line-height: 18px;
   font-size: 16px;
   transform: translateX(-50%) scaleX(.95);
 }
 
 .p02-couple-names {
-  top: 198px;
+  top: 174px;
   line-height: 1.55;
 }
 
@@ -4315,7 +4345,7 @@ p:nth-child(3) {
 .page02-layout .p02-invite { transition-delay: 0ms; }
 .page02-layout .p02-personalized-guest { transition-delay: 136ms; }
 .page02-layout .p02-to { transition-delay: 273ms; }
-.page02-layout .p02-wedding-title:nth-of-type(4) { transition-delay: 409ms; }
+.page02-layout .p02-wedding-title { transition-delay: 409ms; }
 .page02-layout .p02-couple-names { transition-delay: 691ms; }
 .page02-layout .p02-date-divider { transition-delay: 845ms; }
 .page02-layout .p02-ceremony-info { transition-delay: 991ms; }
@@ -4719,7 +4749,7 @@ p:nth-child(3) {
   transition-delay: 248ms;
 }
 
-.page02-layout .p02-wedding-title:nth-of-type(4) {
+.page02-layout .p02-wedding-title {
   transition-delay: 372ms;
 }
 
