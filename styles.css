@@ -787,41 +787,14 @@ img {
 
 .p02-date-divider {
   position: absolute;
-
   z-index: 20;
-
   left: 50%;
   top: 297px;
-
-  width: 64px;
-  height: 1px;
-
-  transform:
-    translateX(-50%);
-
-  background:
-    rgba(153, 111, 52, .56);
-}
-
-.p02-date-divider::after {
-  content: "◇";
-
-  position: absolute;
-
-  left: 50%;
-  top: 50%;
-
-  padding: 0 3px;
-
-  transform:
-    translate(-50%, -51%);
-
-  background: #f1dfbd;
-
-  color:
-    var(--invitation-gold);
-
-  font-size: 8px;
+  width: 112px;
+  height: 15px;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
 .p02-ceremony-info {
@@ -1374,28 +1347,28 @@ img {
 
 .p03-cloud--01 {
   left: 33px;
-  top: 96px;
+  top: 114px;
 
   width: 81px;
 }
 
 .p03-cloud--02 {
   left: 19px;
-  top: 413px;
+  top: 431px;
 
   width: 53px;
 }
 
 .p03-cloud--03 {
   right: 18px;
-  top: 118px;
+  top: 136px;
 
   width: 56px;
 }
 
 .p03-cloud--04 {
   right: 42px;
-  top: 563px;
+  top: 581px;
 
   width: 63px;
 }
@@ -1546,7 +1519,7 @@ img {
   z-index: 14;
 
   left: 114px;
-  top: 113px;
+  top: 131px;
 
   width: 168px;
 
@@ -1618,7 +1591,7 @@ img {
   --p03-speed: 2320ms;
 
   left: 210px;
-  top: 163px;
+  top: 181px;
 
   width: 140px;
 }
@@ -1628,7 +1601,7 @@ img {
   --p03-speed: 2160ms;
 
   left: 38px;
-  top: 303px;
+  top: 321px;
 
   width: 135px;
 }
@@ -1638,7 +1611,7 @@ img {
   --p03-speed: 1880ms;
 
   left: 190px;
-  top: 441px;
+  top: 459px;
 
   width: 136px;
 }
@@ -1800,7 +1773,7 @@ img {
 
 .p03-event--02 {
   left: 88px;
-  top: 195px;
+  top: 213px;
 
   width: 170px;
 }
@@ -1828,12 +1801,12 @@ img {
 
 .p03-event--03 {
   left: 215px;
-  top: 325px;
+  top: 343px;
 }
 
 .p03-event--04 {
   left: 50px;
-  top: 463px;
+  top: 481px;
 }
 
 
@@ -2807,7 +2780,7 @@ img {
   left: 50%;
   top: 136px;
 
-  width: 143px;
+  width: 112px;
 
   transform:
     translateX(-50%);
@@ -3378,39 +3351,11 @@ input:checked
 }
 
 .p08-thanks-divider {
-  display: flex;
-
-  align-items: center;
-
-  justify-content: center;
-
-  width: 132px;
-
-  margin-left: auto;
-  margin-right: auto;
-
-  color: #a83a22;
-}
-
-.p08-thanks-divider span {
   display: block;
-
-  width: 46px;
-  height: 1px;
-
-  background:
-    rgba(168, 58, 34, .75);
-}
-
-.p08-thanks-divider b {
-  margin:
-    0 7px;
-
-  color: #a83a22;
-
-  font-size: 13px;
-
-  font-weight: 400;
+  width: 112px;
+  height: 15px;
+  margin-inline: auto;
+  object-fit: contain;
 }
 
 .p08-thanks-divider--title-bottom {
@@ -3923,12 +3868,6 @@ p:nth-child(3) {
   transform: translateX(-50%) scaleX(.95);
 }
 
-.page02-layout .p02-wedding-title:nth-of-type(5) {
-  top: 162px;
-  font-size: 16px;
-  transform: translateX(-50%) scaleX(.9);
-}
-
 .p02-couple-names {
   top: 198px;
   line-height: 1.55;
@@ -4377,7 +4316,6 @@ p:nth-child(3) {
 .page02-layout .p02-personalized-guest { transition-delay: 136ms; }
 .page02-layout .p02-to { transition-delay: 273ms; }
 .page02-layout .p02-wedding-title:nth-of-type(4) { transition-delay: 409ms; }
-.page02-layout .p02-wedding-title:nth-of-type(5) { transition-delay: 545ms; }
 .page02-layout .p02-couple-names { transition-delay: 691ms; }
 .page02-layout .p02-date-divider { transition-delay: 845ms; }
 .page02-layout .p02-ceremony-info { transition-delay: 991ms; }
@@ -4783,10 +4721,6 @@ p:nth-child(3) {
 
 .page02-layout .p02-wedding-title:nth-of-type(4) {
   transition-delay: 372ms;
-}
-
-.page02-layout .p02-wedding-title:nth-of-type(5) {
-  transition-delay: 495ms;
 }
 
 .page02-layout .p02-couple-names {
