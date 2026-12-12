@@ -3524,7 +3524,7 @@ p:nth-child(3) {
 
 .p08-with-love {
   margin:
-    10px -98px 0 0;
+    2px -98px 0 0;
 
   color: #405948;
 
@@ -4633,7 +4633,10 @@ p:nth-child(3) {
 .p08-vietnamese-copy,
 .p08-vietnamese-copy p:nth-child(1),
 .p08-vietnamese-copy p:nth-child(2),
-.p08-vietnamese-copy p:nth-child(3),
+.p08-vietnamese-copy p:nth-child(3) {
+  line-height: 1.37;
+}
+
 .p08-english-copy {
   line-height: 1.3;
 }
